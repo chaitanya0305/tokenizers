@@ -43,10 +43,6 @@ rayon-cond = { version = "0.4", optional = true }
 # Only `normalizers/precompiled.rs` reaches it, which is `normalizers`-gated.
 unicode-segmentation = { version = "1.13", optional = true }
 spm_precompiled = { version = "0.1.4", optional = true }
-hf-hub = { version = "1.0.0", features = [
-  "blocking",
-  "rustls-tls",
-], default-features = false, optional = true }
 fancy-regex = { version = "0.19", optional = true }
 unicode-normalization = { version = "=0.1.25", optional = true }
 yada = { version = "0.7.0", optional = true }
@@ -67,7 +63,6 @@ normalizers = [
   "dep:unicode-segmentation",
 ]
 unicode-scripts = []
-http = ["hf-hub"]
 parallelism = ["dep:rayon", "dep:rayon-cond", "dep:libc"]
 
 [dev-dependencies]
