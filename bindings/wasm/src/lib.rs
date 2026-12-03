@@ -1,6 +1,6 @@
 use tokenizers::canonicalize_str;
 use tokenizers::from_json;
-use tokenizers::pipeline::{self, Inputs, Token};
+use tokenizers::pipeline::{self, Inputs};
 use tsify::Ts;
 
 use wasm_bindgen::prelude::*;
@@ -105,7 +105,7 @@ impl Tokenizer {
         options: Option<Ts<EncodeOptions>>,
     ) -> Result<Vec<String>, JsError> {
         let encoding = self.encode(input, options)?;
-        Ok(self.decode_tokens(Token::cast_slice(encoding.0.ids()), None))
+        Ok(self.decode_tokens(encoding.0.ids(), None))
     }
 
     /// Encodes a batch of texts, or pairs of texts.
